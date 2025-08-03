@@ -1,0 +1,38 @@
+Key Findings:
+
+Open Ports & Services:
+22/tcp – SSH (OpenSSH 8.2)
+80/tcp – HTTP (Apache 2.4.41)
+139/445 – SMB (Samba smbd 4.11.6)
+3306/tcp – MySQL (MySQL 5.7)
+OS Detection: Linux (Ubuntu 20.04)
+⚠️ Potential Vulnerabilities:
+Apache version may be vulnerable to known exploits (e.g., CVE-2021-41773).
+MySQL allows remote connections without firewall restriction.
+SMB ports open; risk of unauthorized file sharing (EternalBlue exploit).
+
+
+Wireshark Capture Summary
+File: wireshark_capture.pcap
+Capture Duration: 10 minutes
+
+Observations:
+Plaintext HTTP login data observed (credentials in GET/POST requests).
+SMB protocol traffic without authentication (null session).
+ARP broadcast storm, indicating misconfigured device.
+No encryption observed on common services.
+
+ Traffic Risks:
+Possible Man-in-the-Middle (MITM) risk due to unencrypted traffic.
+Potential information leakage over HTTP.
+Unauthorized access attempts via SMB.
+
+ Risk Analysis
+Issue	Severity	Risk	         Recommendation
+Open SMB Ports	        High   Exploitable via file-sharing exploits       Disable SMB or restrict access
+Apache Version Outdated	High	Known vulnerabilities	                   Patch/update Apache
+HTTP Without Encryption	High	Login credentials leaked	           Use HTTPS with SSL/TLS
+MySQL Remote Access	Medium	Exposed DB services	                   Bind to localhost, add firewall rules
+ARP Broadcast Storm	Low	Network performance issue	           Reconfigure network interfaces
+
+
